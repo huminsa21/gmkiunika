@@ -1,0 +1,1100 @@
+/* ============================================
+   PORTAL KREATIF - CUSTOM STYLING FRAMEWORK
+   ============================================ */
+
+/* 1. COLOR VARIABLES & THEME */
+:root {
+  /* Primary Color Palette */
+  --pk-primary: #1e5a8e;
+  --pk-secondary: #0066cc;
+  --pk-accent: #0099ff;
+
+  /* Shades & Tints */
+  --pk-primary-light: #1a6ba8;
+  --pk-primary-dark: #0d3a5c;
+  --pk-secondary-light: #003da3;
+  --pk-accent-light: #0252e0;
+
+  /* Neutral Colors */
+  --pk-white: #ffffff;
+  --pk-black: #000000;
+  --pk-gray-100: #f8f9fa;
+  --pk-gray-200: #e9ecef;
+  --pk-gray-300: #dee2e6;
+  --pk-gray-600: #6c757d;
+
+  /* Text Colors */
+  --pk-text-primary: #212529;
+  --pk-text-secondary: #6c757d;
+  --pk-text-light: rgba(255, 255, 255, 0.9);
+  --pk-text-muted: #868e96;
+
+  /* Spacing System (8px base) */
+  --pk-space-xs: 0.5rem;
+  --pk-space-sm: 1rem;
+  --pk-space-md: 1.5rem;
+  --pk-space-lg: 2rem;
+  --pk-space-xl: 3rem;
+  --pk-space-2xl: 4rem;
+  --pk-space-3xl: 6rem;
+
+  /* Border Radius */
+  --pk-radius-sm: 0.25rem;
+  --pk-radius-md: 0.5rem;
+  --pk-radius-lg: 1rem;
+  --pk-radius-xl: 1.5rem;
+  --pk-radius-full: 9999px;
+
+  /* Shadows */
+  --pk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --pk-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+  --pk-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --pk-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.12);
+  --pk-shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.15);
+  --pk-shadow-2xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --pk-transition-fast: 150ms ease-in-out;
+  --pk-transition-base: 250ms ease-in-out;
+  --pk-transition-slow: 350ms ease-in-out;
+
+  /* Z-index Scale */
+  --pk-z-dropdown: 1000;
+  --pk-z-sticky: 1020;
+  --pk-z-fixed: 1030;
+  --pk-z-modal-backdrop: 1040;
+  --pk-z-modal: 1050;
+}
+
+/* 2. BASE STYLES */
+body {
+  background-color: #f5f7fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--pk-text-primary);
+}
+
+/* 3. ANIMATIONS */
+@keyframes pk-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pk-animate-fade-in {
+  animation: pk-fadeIn 0.6s ease-out;
+}
+
+/* 4. NAVBAR */
+.pk-navbar {
+  background: linear-gradient(135deg, var(--pk-primary), var(--pk-secondary));
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: var(--pk-z-sticky);
+  padding: 0.75rem 0;
+}
+
+.pk-navbar .navbar-brand {
+  color: var(--pk-white) !important;
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.pk-navbar .navbar-brand i {
+  font-size: 1.6rem;
+  margin-right: 0.5rem;
+}
+
+.pk-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.95) !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--pk-radius-md);
+  transition: all var(--pk-transition-base);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.pk-navbar .nav-link:hover,
+.pk-navbar .nav-link.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--pk-white) !important;
+}
+
+.btn-login {
+  background: var(--pk-white);
+  color: var(--pk-primary);
+  padding: 0.5rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  margin-left: 1rem;
+  transition: all var(--pk-transition-base);
+  border: none;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  color: var(--pk-secondary);
+}
+
+/* 5. HERO SECTION */
+.pk-hero {
+  background: linear-gradient(
+    135deg,
+    var(--pk-primary) 0%,
+    var(--pk-secondary) 100%
+  );
+  color: var(--pk-white);
+  padding: 4rem 0 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pk-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at 20% 50%,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 50%
+  );
+}
+
+.pk-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.pk-hero h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1.2;
+}
+
+.pk-hero p {
+  font-size: 1.15rem;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .pk-hero {
+    padding: 3rem 0 2rem;
+  }
+  .pk-hero h1 {
+    font-size: 1.8rem;
+  }
+  .pk-hero p {
+    font-size: 1rem;
+  }
+}
+
+/* 6. PAGE HEADER (untuk blog & kategori) */
+.pk-header {
+  background: linear-gradient(135deg, var(--pk-primary) 0%, #002675 100%);
+  color: var(--pk-white);
+  padding: 3rem 0;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.pk-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+/* 7. SECTIONS */
+.pk-section {
+  padding: 3.5rem 0;
+}
+
+.pk-section-title {
+  font-weight: 700;
+  color: var(--pk-primary);
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.pk-section-title::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--pk-secondary), #00ccff);
+  border-radius: 2px;
+}
+
+/* 8. STATS BOXES */
+.pk-stats-box {
+  background: linear-gradient(
+    135deg,
+    var(--pk-secondary) 0%,
+    var(--pk-accent) 100%
+  );
+  padding: 1.8rem 1.5rem;
+  border-radius: var(--pk-radius-lg);
+  color: var(--pk-white);
+  text-align: center;
+  margin-bottom: 1rem;
+  transition: all var(--pk-transition-base);
+  box-shadow: 0 4px 15px rgba(0, 102, 204, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.pk-stats-box::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 70%
+  );
+  transition: all 0.5s;
+}
+
+.pk-stats-box:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 102, 204, 0.3);
+}
+
+.pk-stats-box:hover::before {
+  top: -30%;
+  right: -30%;
+}
+
+.pk-stats-box h3 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.pk-stats-box p {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  opacity: 0.95;
+  position: relative;
+  z-index: 1;
+}
+
+/* 9. POST CARDS */
+.pk-post-card {
+  background: var(--pk-white);
+  border-radius: var(--pk-radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--pk-shadow-md);
+  transition: all var(--pk-transition-base);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.pk-post-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 102, 204, 0.15);
+  border-color: rgba(0, 102, 204, 0.2);
+}
+
+.pk-category-badge {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--pk-white);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pk-badge-puisi {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+.pk-badge-cerpen {
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+}
+.pk-badge-renungan {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+.pk-badge-artikel {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+.pk-badge-berita {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+}
+
+.pk-post-title {
+  color: var(--pk-primary);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pk-post-meta {
+  font-size: 0.85rem;
+  color: var(--pk-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.pk-post-meta i {
+  margin-right: 0.3rem;
+  color: var(--pk-secondary);
+}
+
+.pk-post-excerpt {
+  color: #495057;
+  flex-grow: 1;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 10. BUTTONS */
+.pk-btn,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pk-secondary), var(--pk-accent));
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all var(--pk-transition-base);
+  box-shadow: 0 3px 10px rgba(0, 102, 204, 0.2);
+  color: var(--pk-white);
+}
+
+.pk-btn:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0052a3, #0077cc);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+  color: var(--pk-white);
+}
+
+.btn-outline-primary {
+  color: var(--pk-secondary);
+  border: 2px solid var(--pk-secondary);
+  padding: 0.5rem 1.3rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all var(--pk-transition-base);
+  background: transparent;
+}
+
+.btn-outline-primary:hover {
+  background: var(--pk-secondary);
+  color: var(--pk-white);
+  transform: translateY(-2px);
+}
+
+/* 11. ARTICLE STYLES (untuk single post) */
+.article-header {
+  background: var(--pk-white);
+  padding: 3rem 0;
+  margin-bottom: 2rem;
+}
+
+.article-title {
+  color: var(--pk-primary);
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.article-meta {
+  color: var(--pk-text-secondary);
+  font-size: 0.95rem;
+}
+
+.article-meta i {
+  color: var(--pk-secondary);
+  margin-right: 0.3rem;
+}
+
+.article-content {
+  background: var(--pk-white);
+  padding: 3rem;
+  border-radius: var(--pk-radius-lg);
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.article-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--pk-radius-md);
+  margin: 1.5rem 0;
+}
+
+.article-content p {
+  margin-bottom: 1.5rem;
+}
+
+/* POETRY SPECIFIC STYLING */
+.article-content.poetry-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(102, 126, 234, 0.03),
+    rgba(118, 75, 162, 0.03)
+  );
+  border-left: 4px solid var(--pk-accent);
+  border-right: 4px solid var(--pk-accent);
+}
+
+.poetry-content .poetry-stanza {
+  margin-bottom: 2.5rem;
+  line-height: 2;
+  font-size: 1.15rem;
+  color: var(--pk-text-primary);
+}
+
+.poetry-content .poetry-line {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-style: italic;
+  color: #2c3e50;
+}
+
+.poetry-content .poetry-line:last-child {
+  margin-bottom: 0;
+}
+
+/* Poetry stanza separator */
+.poetry-stanza + .poetry-stanza::before {
+  content: "✦";
+  display: block;
+  text-align: center;
+  color: var(--pk-accent);
+  font-size: 1.5rem;
+  margin: 2rem 0;
+  opacity: 0.6;
+}
+
+/* Poetry emphasis (if author uses bold/italic) */
+.poetry-content strong {
+  color: var(--pk-secondary);
+  font-weight: 700;
+}
+
+.poetry-content em {
+  color: var(--pk-primary);
+}
+
+/* Poetry quote styling (if used) */
+.poetry-content blockquote {
+  border-left: 3px solid var(--pk-accent);
+  padding-left: 1.5rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  font-style: italic;
+  color: var(--pk-text-secondary);
+}
+
+/* Responsive poetry */
+@media (max-width: 768px) {
+  .article-content.poetry-content {
+    padding: 2rem 1rem;
+    font-size: 1rem;
+  }
+
+  .poetry-content .poetry-line {
+    font-size: 1rem;
+  }
+}
+
+/* CERPEN (SHORT STORY) SPECIFIC STYLING */
+.article-content.cerpen-content {
+  background: linear-gradient(to bottom, #fdfbf7 0%, #ffffff 100%);
+  padding: 4rem 3rem;
+  max-width: 850px;
+  margin: 0 auto;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.08);
+  border-radius: var(--pk-radius-lg);
+  position: relative;
+}
+
+/* Book-like styling dengan ornamen */
+.cerpen-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pk-secondary) 20%,
+    var(--pk-secondary) 80%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+.cerpen-content::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--pk-secondary) 20%,
+    var(--pk-secondary) 80%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+/* Drop cap untuk huruf pertama */
+.cerpen-content .cerpen-paragraph:first-of-type::first-letter {
+  float: left;
+  font-size: 4.5rem;
+  line-height: 0.85;
+  margin: 0.1rem 0.15rem 0 0;
+  font-weight: 700;
+  color: var(--pk-secondary);
+  font-family: "Georgia", "Times New Roman", serif;
+  text-shadow: 2px 2px 4px rgba(0, 102, 204, 0.1);
+}
+
+/* Paragraph styling yang nyaman dibaca */
+.cerpen-content .cerpen-paragraph {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: #2c3e50;
+  margin-bottom: 1.8rem;
+  text-align: justify;
+  text-indent: 2rem;
+}
+
+/* Paragraph pertama tidak perlu indent karena ada drop cap */
+.cerpen-content .cerpen-paragraph:first-of-type {
+  text-indent: 0;
+}
+
+/* Dialog/Quote styling dalam cerpen */
+.cerpen-content .cerpen-dialog {
+  margin: 1.5rem 2rem;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--pk-accent);
+  font-style: italic;
+  color: #34495e;
+}
+
+/* Section separator dalam cerpen (***) */
+.cerpen-content .cerpen-separator {
+  text-align: center;
+  margin: 3rem 0;
+  color: var(--pk-secondary);
+  font-size: 1.5rem;
+  letter-spacing: 1rem;
+  opacity: 0.5;
+}
+
+/* Emphasis dalam cerpen */
+.cerpen-content strong {
+  color: var(--pk-primary);
+  font-weight: 600;
+}
+
+.cerpen-content em {
+  color: var(--pk-text-secondary);
+  font-style: italic;
+}
+
+/* Chapter/section title dalam cerpen panjang */
+.cerpen-content .cerpen-chapter {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--pk-primary);
+  margin: 3rem 0 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--pk-gray-200);
+  font-family: "Georgia", serif;
+}
+
+/* Footer/ending mark */
+.cerpen-content .cerpen-ending {
+  text-align: center;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--pk-gray-200);
+  color: var(--pk-text-secondary);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* Responsive cerpen */
+@media (max-width: 768px) {
+  .article-content.cerpen-content {
+    padding: 2rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .cerpen-content .cerpen-paragraph:first-of-type::first-letter {
+    font-size: 3rem;
+  }
+
+  .cerpen-content .cerpen-paragraph {
+    font-size: 1.05rem;
+    text-indent: 1.5rem;
+  }
+}
+
+/* Reading mode toggle (optional enhancement) */
+.reading-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--pk-white);
+  border: 2px solid var(--pk-secondary);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--pk-shadow-lg);
+  transition: all var(--pk-transition-base);
+  z-index: 100;
+}
+
+.reading-mode-toggle:hover {
+  background: var(--pk-secondary);
+  color: var(--pk-white);
+  transform: scale(1.1);
+}
+
+/* 12. AUTHOR CARD */
+.author-card {
+  background: var(--pk-white);
+  border-left: 4px solid var(--pk-secondary);
+  padding: 1.5rem;
+  border-radius: var(--pk-radius-md);
+  box-shadow: var(--pk-shadow-md);
+}
+
+.author-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 13. SIDEBAR */
+.sidebar-card {
+  background: var(--pk-white);
+  border-radius: var(--pk-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--pk-shadow-md);
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-card h6 {
+  color: var(--pk-primary);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* 13. SIDEBAR - ENHANCED CARD DESIGN */
+.sidebar-section {
+  background: var(--pk-white);
+  border-radius: var(--pk-radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--pk-shadow-md);
+}
+
+.sidebar-title {
+  color: var(--pk-primary);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--pk-gray-200);
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-title i {
+  font-size: 1.3rem;
+}
+
+/* Related Posts Card Style */
+.related-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--pk-white);
+  border: 1px solid var(--pk-gray-200);
+  border-radius: var(--pk-radius-md);
+  transition: all var(--pk-transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.related-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--pk-secondary), var(--pk-accent));
+  transform: scaleY(0);
+  transition: transform var(--pk-transition-base);
+}
+
+.related-card:hover {
+  border-color: var(--pk-secondary);
+  box-shadow: var(--pk-shadow-md);
+  transform: translateX(5px);
+}
+
+.related-card:hover::before {
+  transform: scaleY(1);
+}
+
+.related-card-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--pk-secondary), var(--pk-accent));
+  border-radius: var(--pk-radius-md);
+  color: var(--pk-white);
+  font-size: 1.2rem;
+}
+
+.related-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.related-card-title {
+  color: var(--pk-text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-card:hover .related-card-title {
+  color: var(--pk-secondary);
+}
+
+.related-card-meta {
+  color: var(--pk-text-secondary);
+  font-size: 0.75rem;
+}
+
+.related-card-meta i {
+  color: var(--pk-accent);
+}
+
+.related-card-arrow {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pk-secondary);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all var(--pk-transition-base);
+}
+
+.related-card:hover .related-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Popular Posts Card with Ranking */
+.popular-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--pk-white);
+  border: 1px solid var(--pk-gray-200);
+  border-radius: var(--pk-radius-md);
+  transition: all var(--pk-transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.popular-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 102, 204, 0.05));
+  opacity: 0;
+  transition: opacity var(--pk-transition-base);
+}
+
+.popular-card:hover {
+  border-color: var(--pk-secondary);
+  box-shadow: var(--pk-shadow-md);
+  transform: scale(1.02);
+}
+
+.popular-card:hover::after {
+  opacity: 1;
+}
+
+.popular-rank {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--pk-white);
+  position: relative;
+  z-index: 1;
+}
+
+.popular-rank.rank-1 {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.popular-rank.rank-2 {
+  background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+  box-shadow: 0 4px 15px rgba(192, 192, 192, 0.4);
+}
+
+.popular-rank.rank-3 {
+  background: linear-gradient(135deg, #cd7f32, #e9a76f);
+  box-shadow: 0 4px 15px rgba(205, 127, 50, 0.4);
+}
+
+.popular-rank.rank-4,
+.popular-rank.rank-5 {
+  background: linear-gradient(135deg, var(--pk-secondary), var(--pk-accent));
+}
+
+.popular-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.popular-title {
+  color: var(--pk-text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.popular-card:hover .popular-title {
+  color: var(--pk-secondary);
+}
+
+.popular-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.views-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 204, 0.1),
+    rgba(0, 153, 255, 0.1)
+  );
+  border-radius: 50px;
+  color: var(--pk-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.views-badge i {
+  font-size: 0.9rem;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 991px) {
+  .sidebar-section {
+    margin-top: 2rem;
+  }
+}
+
+/* 14. EMPTY STATE */
+.pk-empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--pk-white);
+  border-radius: var(--pk-radius-lg);
+  box-shadow: var(--pk-shadow-sm);
+}
+
+.pk-empty-state i {
+  font-size: 5rem;
+  color: var(--pk-gray-300);
+  margin-bottom: 1.5rem;
+  opacity: 0.6;
+}
+
+.pk-empty-state .lead {
+  color: #495057;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.pk-empty-state .text-muted {
+  font-size: 1.1rem;
+}
+
+/* 15. FOOTER */
+.pk-footer {
+  background: linear-gradient(
+    135deg,
+    var(--pk-primary) 0%,
+    var(--pk-secondary) 100%
+  );
+  color: var(--pk-white);
+  padding: 3.5rem 0 1.5rem;
+  margin-top: 5rem;
+}
+
+.pk-footer h5,
+.pk-footer h6 {
+  color: var(--pk-white);
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+
+.pk-footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: all var(--pk-transition-base);
+  display: inline-block;
+  font-size: 0.95rem;
+}
+
+.pk-footer a:hover {
+  color: var(--pk-white);
+  transform: translateX(5px);
+}
+
+.pk-footer ul {
+  padding-left: 0;
+}
+
+.pk-footer li {
+  margin-bottom: 0.5rem;
+}
+
+.pk-footer hr {
+  border-color: rgba(255, 255, 255, 0.2);
+  margin: 2rem 0;
+}
+
+/* 16. PAGINATION */
+.pagination .page-link {
+  color: var(--pk-primary);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--pk-secondary);
+  border-color: var(--pk-secondary);
+}
+
+/* 17. SPACING UTILITIES */
+.pk-mt-lg {
+  margin-top: var(--pk-space-lg);
+}
+.pk-mt-xl {
+  margin-top: var(--pk-space-xl);
+}
+.pk-mb-lg {
+  margin-bottom: var(--pk-space-lg);
+}
+.pk-mb-xl {
+  margin-bottom: var(--pk-space-xl);
+}
+
+/* 18. CONTAINER */
+.pk-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--pk-space-md);
+}
